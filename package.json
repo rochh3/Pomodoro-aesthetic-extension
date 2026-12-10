@@ -1,0 +1,14 @@
+{
+  "name": "rincon-estudio",
+  "version": "1.0.0",
+  "description": "Widget de escritorio para estudiar: pomodoro + tareas por asignatura",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "author": "rochh",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^45.3.4"
+  }
+}

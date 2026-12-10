@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:">
+  <title>Rincón de estudio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app" id="app" data-mode="focus">
+  <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="fade-bg" id="fade-bg" aria-hidden="true"></div>
+
+  <!-- Cabecera (zona de arrastre) -->
+  <header class="top">
+    <div class="brand">
+      <svg class="cup" viewBox="0 0 32 32" aria-hidden="true">
+        <path class="steam s1" d="M11 9c-2-2 2-3 0-6"/>
+        <path class="steam s2" d="M16 9c-2-2 2-3 0-6"/>
+        <path class="steam s3" d="M21 9c-2-2 2-3 0-6"/>
+        <path class="mug" d="M6 13h18v7a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7z"/>
+        <path class="mug" d="M24 15h2a3 3 0 0 1 0 6h-2"/>
+      </svg>
+      <span>Rincón de estudio</span>
+    </div>
+    <div class="wbtns">
+      <button class="wbtn" id="btn-themes" title="Cambiar tema">
+        <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="14.5" cy="7" r="1.2"/><circle cx="17" cy="11" r="1.2"/></svg>
+      </button>
+      <button class="wbtn" id="btn-settings" title="Ajustes">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+      <button class="wbtn" id="btn-pin" title="Mantener siempre visible">
+        <svg viewBox="0 0 24 24"><path d="M12 17v5M9 3h6l-1 7 4 3v2H6v-2l4-3z"/></svg>
+      </button>
+      <button class="wbtn" id="btn-min" title="Minimizar"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>
+      <button class="wbtn close" id="btn-close" title="Cerrar"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></button>
+    </div>
+  </header>
+
+  <!-- Temas -->
+  <section class="panel themes" id="themes" aria-hidden="true">
+    <div class="theme-grid" id="theme-grid"></div>
+  </section>
+
+  <!-- Ajustes -->
+  <section class="panel settings" id="settings" aria-hidden="true">
+    <label class="srow"><span>Siempre visible</span><input type="checkbox" class="switch" id="opt-pin"></label>
+    <label class="srow"><span>Abrir al iniciar Windows</span><input type="checkbox" class="switch" id="opt-auto"></label>
+    <label class="srow"><span>Sonido al terminar</span><input type="checkbox" class="switch" id="opt-sound"></label>
+    <div class="srow durs">
+      <label>Foco<input type="number" min="1" max="180" id="d-focus"></label>
+      <label>Descanso<input type="number" min="1" max="60" id="d-short"></label>
+      <label>Largo<input type="number" min="1" max="90" id="d-long"></label>
+      <small>min</small>
+    </div>
+  </section>
+
+  <!-- Temporizador -->
+  <section class="timer">
+    <div class="dial" id="dial">
+      <svg viewBox="0 0 120 120">
+        <circle class="track" cx="60" cy="60" r="52"/>
+        <circle class="prog" id="ring" cx="60" cy="60" r="52"/>
+      </svg>
+      <div class="readout">
+        <div class="time" id="time">25:00</div>
+        <div class="mlabel" id="mode-label">a concentrarse</div>
+      </div>
+    </div>
+    <div class="tside">
+      <div class="modes" id="modes">
+        <button data-mode="focus">Foco</button>
+        <button data-mode="short">Descanso</button>
+        <button data-mode="long">Largo</button>
+      </div>
+      <div class="tcontrols">
+        <button class="icon round" id="t-reset" title="Reiniciar"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.6"/><path d="M4 4v4.6h4.6"/></svg></button>
+        <button class="play" id="t-play" title="Empezar / pausar (Espacio)">
+          <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>
+        </button>
+        <button class="icon round" id="t-skip" title="Saltar"><svg viewBox="0 0 24 24"><path d="M6 5l9 7-9 7zM18 5v14"/></svg></button>
+      </div>
+      <div class="stats">
+        <span class="pdots" id="pdots"><i></i><i></i><i></i><i></i></span>
+        <span><b id="stat-pomos">0</b> pomodoros · <b id="stat-done">0</b> hechas hoy</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pestañas -->
+  <nav class="tabs" id="tabs">
+    <button class="tab on" data-tab="todo" id="tab-todo">Por hacer <span class="badge" id="count-todo">0</span></button>
+    <button class="tab" data-tab="done" id="tab-done">Hechas <span class="badge" id="count-done">0</span></button>
+    <span class="tab-ind" id="tab-ind"></span>
+  </nav>
+
+  <!-- Lista -->
+  <main class="list" id="list"></main>
+
+  <!-- Barra de añadir -->
+  <footer class="adder">
+    <div class="addrow">
+      <div class="subj-pick">
+        <span class="sp-dot" id="sp-dot"></span>
+        <select id="new-subject" title="Asignatura"></select>
+      </div>
+      <input id="new-task" placeholder="Nueva tarea…  (Enter)" maxlength="200" autocomplete="off">
+      <button class="addbtn" id="add-task" title="Añadir tarea"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    </div>
+    <button class="ghost" id="add-subject">＋ Asignatura</button>
+  </footer>
+
+  <!-- Popover nueva asignatura -->
+  <div class="pop" id="subject-pop" aria-hidden="true">
+    <div class="pop-card">
+      <h3>Nueva asignatura</h3>
+      <input id="subject-name" placeholder="p. ej. Cálculo, Redes, Inglés…" maxlength="40" autocomplete="off">
+      <div class="swatches" id="swatches"></div>
+      <div class="pop-actions">
+        <button class="ghost" id="subject-cancel">Cancelar</button>
+        <button class="primary" id="subject-create">Crear</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts"></div>
+</div>
+<script src="renderer.js"></script>
+</body>
+</html>
